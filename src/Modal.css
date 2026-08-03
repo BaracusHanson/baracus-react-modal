@@ -1,0 +1,90 @@
+.baracus-modal-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 15, 20, 0.5);
+  padding: 1rem;
+  z-index: 1000;
+  animation: baracus-modal-fade-in 0.15s ease-out;
+}
+
+.baracus-modal-box {
+  background: #fff;
+  color: #1a1a1a;
+  border-radius: 0.5rem;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+  max-width: 32rem;
+  width: 100%;
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
+  padding: 1.5rem;
+  position: relative;
+  animation: baracus-modal-scale-in 0.15s ease-out;
+}
+
+.baracus-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.baracus-modal-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.baracus-modal-close {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 1.25rem;
+  line-height: 1;
+  padding: 0.25rem;
+  color: inherit;
+  opacity: 0.6;
+}
+
+.baracus-modal-close:hover {
+  opacity: 1;
+}
+
+.baracus-modal-body {
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.baracus-modal-scroll-lock {
+  overflow: hidden;
+}
+
+@keyframes baracus-modal-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes baracus-modal-scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .baracus-modal-overlay,
+  .baracus-modal-box {
+    animation: none;
+  }
+}
