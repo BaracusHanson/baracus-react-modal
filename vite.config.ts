@@ -10,8 +10,7 @@ export default defineConfig({
   plugins: [
     react(),
     dts({
-      include: ['src'],
-      exclude: ['src/__tests__/**', 'src/setupTests.ts'],
+      tsconfigPath: 'tsconfig.build.json',
       insertTypesEntry: true,
     }),
   ],
